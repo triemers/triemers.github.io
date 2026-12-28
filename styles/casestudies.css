@@ -30,22 +30,6 @@ li {
     flex-direction: column;
     flex: 1;
     margin: 60px;
-    counter-reset: section-counter;
-}
-
-.case-section .section-title::after {
-    counter-increment: section-counter;
-    content: counter(section-counter, decimal-leading-zero);
-    display: block;
-    font-size: 4rem;
-    color: var(--accentOne);
-    font-weight: 400;
-    line-height: 1;
-    margin-top: 8px;
-}
-
-.case-section .section-title.no-counter::after {
-    content: none;
 }
 
 /* Lead block - matches case-section structure */
@@ -170,17 +154,6 @@ li {
     flex-direction: column;
     align-items: flex-start;
     margin: 10px 0;
-    counter-reset: contents-counter;
-}
-
-.contents-link::before {
-    counter-increment: contents-counter;
-    content: counter(contents-counter, decimal-leading-zero);
-    font-size: var(--fontSizeXS);
-    font-family: var(--fontFamily);
-    color: var(--primaryTextColor);
-    font-weight: 400;
-    flex-shrink: 0;
 }
 
 .contents-item {

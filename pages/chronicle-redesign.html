@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redesigning Chronicle.com | triemers-ux</title>
+    <link rel="stylesheet" href="/styles/casestudies.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script src="/components/site-header.js"></script>
+    <script src="/components/site-footer.js"></script>
+    <script src="/components/case-studies-data.js"></script>
+    <script src="/components/related-work.js"></script>
+    <script src="/components/case-image.js"></script>
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <div class="case-study-wrapper">
+
+      <div class="lead-block">
+
+        <div class="contents-section">
+          <h2 class="section-title contents-title">Contents</h2>
+          <div class="contents-items-wrapper">
+            <a href="#Overview" class="contents-item">
+              <div class="contents-link">
+                <p>Overview</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+            <a href="#Problem" class="contents-item">
+              <div class="contents-link">
+                <p>The Problem</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+            <a href="#Foundation" class="contents-item">
+              <div class="contents-link">
+                <p>Building the Foundation</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+            <a href="#Rebrand" class="contents-item">
+              <div class="contents-link">
+                <p>The Rebrand</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+            <a href="#Header" class="contents-item">
+              <div class="contents-link">
+                <p>The System in Action: The Header</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+            <a href="#Impact" class="contents-item">
+              <div class="contents-link">
+                <p>Impact</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+            <a href="#Learned" class="contents-item">
+              <div class="contents-link">
+                <p>What I Learned</p>
+                <div class="arrow">→</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="case-contents">
+          <div class="lead-content">
+            <h1 class="case-title">Redesigning Chronicle.com</h1>
+            <h3 class="case-subhead">A design system that survived a mid-project rebrand, and the adaptive header we built with it.</h3>
+
+            <img class="lead-img" src="/images/chronicle/Chonicle-long-lead.png" alt="Laptop and phone showing the Chronicle.com homepage">
+
+            <div class="case-roles">
+              <p><strong>Role:</strong> <br>Lead Product Designer</p>
+              <p><strong>Timeline:</strong> <br>August 2023 – September 2024</p>
+              <p><strong>Team:</strong> <br>3 Engineers, 1 Product Manager</p>
+              <p><strong>Tools:</strong> <br>Figma, FigJam, LESS/CSS, Adobe Analytics</p>
+            </div>
+            <br>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="case-section" id="Overview">
+        <h2 class="section-title">Overview</h2>
+        <div class="case-contents">
+          <p class="case-body"><span><i>The Chronicle of Higher Education</i> serves more than one million active users. I led the redesign of its website and CMS: a shared design system, a wider library of modules, and a header that adapts to what each reader is doing.</span></p>
+
+          <ul class="case-body">
+            <li><strong>For readers:</strong> consistent typography, spacing, and components across every page type</li>
+            <li><strong>For editors:</strong> smoother publishing and more layout flexibility</li>
+            <li><strong>For the product team:</strong> faster feature work, prototyping, and design QA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-section" id="Problem">
+        <h2 class="section-title">The Problem</h2>
+        <div class="case-contents">
+          <p class="case-body">Chronicle.com's CMS had grown organically for years, and the design and technical debt was showing. We had to modernize it without interrupting a newsroom that publishes every day.</p>
+
+          <ul class="case-body">
+            <li><strong>Inconsistent experience:</strong> more than 20 font sizes, colors hard-coded in 30+ places, and components built without accessibility in mind</li>
+            <li><strong>Frustrated editors:</strong> editorial and visuals staff had to work around the CMS to tell their stories</li>
+            <li><strong>A one-size-fits-all header:</strong> every reader got the same navigation, whatever page they were on or whatever they came to do</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-section" id="Foundation">
+        <h2 class="section-title">Building the Foundation</h2>
+        <div class="case-contents">
+          <h3>Auditing What We Had</h3>
+
+          <p class="case-body">I audited our stylesheets, pages, and 50+ CMS and marketing modules. Working with the visuals team, I cut more than 20 redundant design tokens and variables, then rebuilt color, typography, and spacing as a system documented in Figma and implemented in LESS.</p>
+
+          <h3>Migrating One Module at a Time</h3>
+
+          <p class="case-body">Instead of one big relaunch, we migrated module by module, starting with the most used. That let us test each component before deployment while editors kept publishing.</p>
+
+          <div class="slider-container case-contents">
+            <div class="slider">
+              <img src="/images/chronicle/List module before.png" class="before" alt="Legacy content list module">
+              <img src="/images/chronicle/List module after.png" class="after" alt="Redesigned content list module">
+              <div class="slider-handle"></div>
+            </div>
+          </div>
+          <p class="caption-below">Content list module, before/after.</p>
+
+          <h3>Making It Stick</h3>
+
+          <p class="case-body">I wrote a Design QA guide covering color, type, spacing, component states, and accessibility. It became the shared reference for designers, developers, editorial, and marketing, and gave the UX team back hours every week.</p>
+
+          <case-image src="/images/chronicle/colors-1.png" alt="Color section of the design system in Figma, showing colors, values, usage guidelines, and associated variables">The colors page from the Design QA guide.</case-image>
+        </div>
+      </div>
+
+      <div class="case-section" id="Rebrand">
+        <h2 class="section-title">The Rebrand</h2>
+        <div class="case-contents">
+          <p class="case-body"><span>Halfway through the migration, <i>The Chronicle</i> introduced new brand guidelines. I audited which finished work needed to change, restructured our variables with engineering, and worked with stakeholders and our UX Director on how the brand should translate to digital.</span></p>
+
+          <p class="case-body">Because the foundation was already in place, we could update dozens of components in a fraction of the time the old setup would have needed. It also showed leadership that the investment was worth it.</p>
+
+          <p class="case-body">The rebrand paused my first header design, too. That turned out to be useful: it gave me a chance to get stakeholders aligned before designing it again.</p>
+        </div>
+      </div>
+
+      <div class="case-section" id="Header">
+        <h2 class="section-title">The System in Action: The Header</h2>
+        <div class="case-contents">
+          <h3>Goals Before Solutions</h3>
+
+          <p class="case-body">Every department had its own idea of what the header should feature. I led three workshops with business stakeholders and C-suite executives, with one rule: no proposing solutions. We talked only about goals, priorities, and user needs, and left with a ranked list everyone had agreed to.</p>
+
+          <case-image src="/images/chronicle/header-figjam.png" alt="Completed FigJam board showing the steps of the stakeholder design workshops">The FigJam board from the stakeholder workshops.</case-image>
+
+          <h3>What the Data Showed</h3>
+
+          <p class="case-body">Adobe Analytics challenged some of our assumptions. Several prominent header elements were rarely clicked, and readers arriving on an article from search, email, or social behaved differently from those starting on the homepage. Different pages needed different headers.</p>
+
+          <h3>One System, Two States</h3>
+
+          <p class="case-body">I designed a core header with full navigation for when readers arrive, and a slim header that replaces it on scroll. The slim header changes with the page: sharing and related content on articles, account options on account pages, and promoted content on the homepage.</p>
+
+          <case-image src="/images/chronicle/system-diagram.png" alt="Diagram of how the header changes to serve user objectives on different page types">How the header's states serve readers' goals on each page type.</case-image>
+
+          <p class="case-body">On mobile, I chose simplicity over matching desktop feature for feature. The header appears only when readers scroll up, leaving more room to read. In testing, mobile users preferred the lighter version and could still find the navigation when they needed it.</p>
+
+          <case-image src="/images/chronicle/Mobile Header.png" alt="Mobile header with its navigation menu closed, then open">The mobile header, closed and open.</case-image>
+        </div>
+      </div>
+
+      <div class="case-section" id="Impact">
+        <h2 class="section-title">Impact</h2>
+        <div class="case-contents">
+          <p class="case-body">The new Chronicle.com launched with one visual system, a larger set of reusable modules, and a header the team can test and adjust without rebuilding.</p>
+
+          <div class="slider-container case-contents">
+            <div class="slider">
+              <img src="/images/chronicle/chron-frost-before.png" class="before" alt="Chronicle.com homepage before the redesign, with legacy components">
+              <img src="/images/chronicle/chron-frost-after-1.png" class="after" alt="Chronicle.com homepage after the redesign, with new branding and modern components">
+              <div class="slider-handle"></div>
+            </div>
+          </div>
+          <p class="caption-below">The homepage, before/after.</p>
+
+          <!-- TODO (Tori): add 1-2 measured results if you have them, e.g. dev or QA time saved, header clicks, recirculation, modules shipped -->
+
+          <ul class="case-body">
+            <li><strong>Editorial</strong> reported smoother publishing workflows and more flexible layouts</li>
+            <li><strong>Engineering</strong> noted faster implementation of new features and updates</li>
+            <li><strong>Product</strong> spent far less time on prototyping and design QA, and could A/B test slim header variations</li>
+          </ul>
+
+          <p class="case-body">The header also laid the groundwork for a wider overhaul of the site's navigation.</p>
+        </div>
+      </div>
+
+      <div class="case-section" id="Learned">
+        <h2 class="section-title">What I Learned</h2>
+        <div class="case-contents">
+          <p class="case-body"><strong>Start with the foundation.</strong> Early work on tokens and structure paid off most when the requirements changed halfway through.</p>
+
+          <p class="case-body"><strong>Documentation is design work.</strong> The QA guide became as valuable as the designs themselves, because it let other teams get things right without us.</p>
+
+          <p class="case-body"><strong>Workshops need guardrails.</strong> Taking solutions off the table kept us out of design by committee and gave stakeholders a better way to contribute.</p>
+        </div>
+      </div>
+
+      <!--Below section-->
+      <div class="case-section below-nav">
+        <h2 class="section-title">More Work</h2>
+        <div class="more-cards">
+          <related-work exclude="chronicle-design-system"></related-work>
+        </div>
+      </div>
+
+    </div>
+
+    <site-footer></site-footer>
+
+    <script src="/scripts/scripts.js"></script>
+  </body>
+</html>

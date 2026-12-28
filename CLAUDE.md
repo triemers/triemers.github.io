@@ -11,6 +11,8 @@ pages/
   chronicle-header.html           # Case study: Chronicle header redesign
   chronicle-design-system.html    # Case study: Chronicle design system
   lostcanyonimports.html          # Case study: Lost Canyon Imports e-commerce
+  pay-ready.html                  # Password-gated case study: Pay Ready (shell only)
+  pay-ready.enc.json              # Encrypted content, generated: don't edit
   404.html
 components/
   site-header.js                  # <site-header> web component
@@ -71,6 +73,10 @@ Scroll-in animation: `.case-body`, `.myImg`, `.card-img`, `.slider-container` st
 Image modal: `.myImg` → `.myModal` / `.modal-content`. Triggered in scripts.js.
 
 Before/after slider: `.slider-container` > `.slider` > `.before` + `.after` + `.slider-handle`. Drag logic in scripts.js.
+
+## Password-protected case studies
+
+This repo is public, so private case studies are only committed encrypted. Edit `private/<name>.html` (gitignored), then run `node tools/encrypt-case.mjs <name>` to regenerate `pages/<name>.enc.json`. The password is `CASE_PASSWORD` in `.env` (gitignored). `<case-gate>` decrypts in the browser. Put images in `private/` and reference them as `src="./name.png"` so they are encrypted too; never put them in `images/`.
 
 ## Known issues / tech debt
 

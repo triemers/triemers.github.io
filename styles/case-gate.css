@@ -1,0 +1,84 @@
+/* Password form shown before a private case study is unlocked */
+case-gate {
+    display: block;
+    flex: 1;
+    margin: 60px;
+}
+
+.gate-form {
+    max-width: 520px;
+}
+
+.gate-form .case-title {
+    max-width: 100%;
+}
+
+.gate-intro,
+.gate-message {
+    display: block;
+    margin: 20px 0;
+}
+
+.gate-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--fontSizeXS);
+    font-weight: 700;
+}
+
+.gate-row {
+    display: flex;
+    gap: 12px;
+}
+
+.gate-input,
+.gate-button {
+    min-height: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: var(--border);
+    border-radius: 0;
+    font-family: var(--fontFamily);
+    font-size: var(--fontSizeS);
+    color: var(--primaryTextColor);
+    background: transparent;
+}
+
+.gate-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.gate-button {
+    font-weight: 700;
+    color: var(--bgColor);
+    background: var(--primaryTextColor);
+    cursor: pointer;
+}
+
+.gate-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.gate-input:focus-visible,
+.gate-button:focus-visible {
+    outline: 2px solid var(--primaryTextColor);
+    outline-offset: 3px;
+}
+
+.gate-message {
+    min-height: 1.65em;
+    font-weight: 700;
+}
+
+.case-study-wrapper:focus {
+    outline: none;
+}
+
+@media screen and (max-width: 768px) {
+    case-gate {
+        margin: 0;
+        padding: 10px 20px;
+    }
+}

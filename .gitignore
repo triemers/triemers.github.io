@@ -1,0 +1,8 @@
+# Case study password
+.env
+.env.*
+!.env.example
+
+# Unencrypted case study drafts, images and notes. This repo is public:
+# only the encrypted output in pages/ may be committed.
+private/

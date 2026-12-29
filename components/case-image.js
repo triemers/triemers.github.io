@@ -22,6 +22,15 @@ class CaseImage extends HTMLElement {
       </div>
       <p class="caption-below">${caption}</p>
     `;
+
+    // While the page is still being parsed, this runs before the caption text
+    // has been read, so it lands after the markup above. Move it into place.
+    if (!caption && document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        const captionEl = this.querySelector('.caption-below');
+        while (captionEl.nextSibling) captionEl.append(captionEl.nextSibling);
+      }, { once: true });
+    }
   }
 }
 

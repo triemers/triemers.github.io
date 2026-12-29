@@ -398,6 +398,8 @@ p.caption-below {
 
     .case-title {
         max-width: 100%;
+        /* Shrinks on phones so long words like "Chronicle.com" fit */
+        font-size: min(var(--fontSizeXL), 11.5vw);
     }
 
     /* Stack sidebar and content vertically */
@@ -412,6 +414,7 @@ p.caption-below {
 
     .contents-section,
     .section-title {
+        box-sizing: border-box;
         width: 100%;
         position: relative;
         top: 0;

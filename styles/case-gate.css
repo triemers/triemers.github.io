@@ -5,12 +5,27 @@ case-gate {
     margin: 60px;
 }
 
+.gate-back {
+    display: inline-block;
+}
+
+/* The arrow points left here, so it slides left instead of right */
+.gate-back .contents-link:hover .arrow {
+    transform: translateX(-8px);
+}
+
+.gate-back .arrow {
+    display: inline-block;
+    color: var(--primaryTextColor);
+}
+
 .gate-form {
-    max-width: 520px;
+    max-width: var(--contentMaxWidth);
 }
 
 .gate-form .case-title {
     max-width: 100%;
+    margin-top: 0;
 }
 
 .gate-intro,
@@ -28,20 +43,21 @@ case-gate {
 
 .gate-row {
     display: flex;
-    gap: 12px;
+    gap: 20px;
+    max-width: 520px;
 }
 
 .gate-input,
 .gate-button {
-    min-height: 48px;
+    height: 44px;
     padding: 0 16px;
     box-sizing: border-box;
     border: var(--border);
-    border-radius: 0;
+    border-radius: var(--borderRadius);
     font-family: var(--fontFamily);
     font-size: var(--fontSizeS);
     color: var(--primaryTextColor);
-    background: transparent;
+    background: var(--bgColor);
 }
 
 .gate-input {
@@ -49,11 +65,17 @@ case-gate {
     min-width: 0;
 }
 
+/* Matches .back-to-top, the site's other button */
 .gate-button {
-    font-weight: 700;
+    font-size: var(--fontSizeXS);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gate-button:hover {
     color: var(--bgColor);
     background: var(--primaryTextColor);
-    cursor: pointer;
 }
 
 .gate-button:disabled {

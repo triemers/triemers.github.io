@@ -12,9 +12,15 @@ class CaseGate extends HTMLElement {
     this.storageKey = `case-gate:${this.src}`;
 
     this.innerHTML = `
+      <a href="/" class="gate-back">
+        <span class="contents-link">
+          <span class="arrow" aria-hidden="true">←</span>
+          <p>Back</p>
+        </span>
+      </a>
       <form class="gate-form">
         <h1 class="case-title">Private case study</h1>
-        <p class="gate-intro">This work is confidential. Enter the password I shared with you to view it.</p>
+        <p class="gate-intro">This work is confidential. Enter the password to view.</p>
         <label class="gate-label" for="gate-password">Password</label>
         <div class="gate-row">
           <input class="gate-input" id="gate-password" type="password" autocomplete="current-password" aria-describedby="gate-message" required>

@@ -240,87 +240,62 @@ ol.case-body {
     outline-color: var(--bgColor);
 }
 
-/* ── Before/after slider ─────────────────────────────────── */
+/* ── Before/after switch ─────────────────────────────────── */
 before-after {
-    --position: 50%;
-    position: relative;
     max-width: var(--contentMaxWidth);
-    overflow: hidden;
 }
 
-before-after img {
+.view-switch {
+    display: flex;
+    margin-bottom: var(--spaceLabel);
+}
+
+.view-switch .button {
+    min-width: 88px;
+}
+
+/* The two buttons share one border */
+.view-switch .button + .button {
+    margin-left: -1px;
+}
+
+.view-switch .button:hover {
+    color: var(--primaryTextColor);
+    background: var(--bgColor);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.view-switch .button[aria-pressed="true"] {
+    color: var(--bgColor);
+    background: var(--primaryTextColor);
+    text-decoration: none;
+}
+
+.view-switch .button:focus-visible {
+    z-index: 1;
+}
+
+/* Both images sit in the same grid cell, so switching never moves the page.
+   The border gives white screenshots an edge. */
+.view-images {
+    display: grid;
+    border: var(--border);
+}
+
+.view-images img {
+    grid-area: 1 / 1;
     display: block;
     width: 100%;
     height: auto;
-}
-
-before-after .before {
-    position: relative;
-    z-index: 1;
-    clip-path: inset(0 calc(100% - var(--position)) 0 0);
-}
-
-before-after .after {
-    position: absolute;
-    inset: 0;
-}
-
-/* An invisible range input over the images handles mouse, touch and keyboard */
-before-after input {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    width: 100%;
-    height: 100%;
-    margin: 0;
     opacity: 0;
-    cursor: ew-resize;
-    touch-action: pan-y;
-    appearance: none;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s;
 }
 
-before-after input::-webkit-slider-thumb {
-    width: 44px;
-    height: 100vh;
-    appearance: none;
-}
-
-before-after input::-moz-range-thumb {
-    width: 44px;
-    height: 100%;
-    border: none;
-}
-
-.slider-handle {
-    position: absolute;
-    top: 0;
-    left: var(--position);
-    z-index: 2;
-    width: 4px;
-    height: 100%;
-    background: white;
-    transform: translateX(-50%);
-}
-
-.slider-handle::after {
-    content: "↔";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border: 2px solid var(--primaryTextColor);
-    border-radius: 50%;
-    color: var(--primaryTextColor);
-    background: white;
-    transform: translate(-50%, -50%);
-}
-
-before-after input:focus-visible + .slider-handle::after {
-    outline: 3px solid var(--linkTextColor);
-    outline-offset: 2px;
+.view-images .current {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* ── More Work ───────────────────────────────────────────── */

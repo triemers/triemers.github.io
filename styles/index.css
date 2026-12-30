@@ -1,5 +1,11 @@
 /* Home page layout. Shared pieces (.grid-row, .divider, .arrow) are in styles.css. */
 
+/* Headings here are regular weight, unlike the rest of the site */
+.home-page h2 {
+    font-weight: 400;
+    line-height: 1.65;
+}
+
 /* ── Name ────────────────────────────────────────────────── */
 .name-section {
     display: flex;
@@ -51,12 +57,6 @@
     grid-template-rows: subgrid;
     min-width: 0;
     color: inherit;
-}
-
-/* Regular weight, unlike other headings, so the images lead */
-.case-card h2 {
-    font-weight: 400;
-    line-height: 1.65;
 }
 
 .case-card > div {

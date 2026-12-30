@@ -42,7 +42,9 @@ if (document.querySelector('.case-study-wrapper')) {
   const backToTop = document.createElement('button');
   backToTop.type = 'button';
   backToTop.className = 'button back-to-top';
-  backToTop.textContent = 'Back to top ↑';
+  backToTop.textContent = '↑';
+  backToTop.title = 'Back to top';
+  backToTop.setAttribute('aria-label', 'Back to top');
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });

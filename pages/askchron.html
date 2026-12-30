@@ -3,73 +3,44 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AskChron | triemers-ux</title>
-    <link rel="stylesheet" href="/styles/casestudies.css">
+    <title>AskChron | Tori Riemersma</title>
+    <meta name="description" content="An AI-powered research assistant trained on more than 130,000 Chronicle news articles and opinion pieces.">
+    <meta property="og:title" content="AskChron | Tori Riemersma">
+    <meta property="og:description" content="An AI-powered research assistant trained on more than 130,000 Chronicle news articles and opinion pieces.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tr-ux.com/pages/askchron.html">
+    <meta property="og:image" content="https://www.tr-ux.com/images/link-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles/casestudies.css">
+    <script src="/components/site-nav.js"></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
-    <script src="/components/case-studies-data.js"></script>
-    <script src="/components/related-work.js"></script>
-    <script src="/components/case-image.js"></script>
+    <script src="/components/case-studies-data.js" defer></script>
+    <script src="/components/case-list.js" defer></script>
+    <script src="/components/case-nav.js" defer></script>
+    <script src="/components/case-image.js" defer></script>
+    <script src="/components/before-after.js" defer></script>
+    <script src="/scripts/scripts.js" defer></script>
   </head>
   <body>
     <site-header></site-header>
 
-    <div class="case-study-wrapper">
+    <main class="case-study-wrapper">
 
       <div class="lead-block">
 
-        <div class="contents-section">
-          <h2 class="section-title contents-title">Contents</h2>
-          <div class="contents-items-wrapper">
-            <a href="#TheAsk" class="contents-item">
-              <div class="contents-link">
-                <p>The Ask</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Research" class="contents-item">
-              <div class="contents-link">
-                <p>Research & Discovery</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Behavioural" class="contents-item">
-              <div class="contents-link">
-                <p>Behavioural Decisions</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Interface" class="contents-item">
-              <div class="contents-link">
-                <p>Interface</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Microinteractions" class="contents-item">
-              <div class="contents-link">
-                <p>Microinteractions</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Impact" class="contents-item">
-              <div class="contents-link">
-                <p>Impact and Reception</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-          </div>
-        </div>
+        <case-nav></case-nav>
 
         <div class="case-contents">
           <div class="lead-content">
             <h1 class="case-title">AskChron</h1>
-            <h3 class="case-subhead">AI-powered research assistant trained on more than 130,000 <i>Chronicle</i> news articles and opinion pieces.</h3>
+            <p class="case-subhead">AI-powered research assistant trained on more than 130,000 <i>Chronicle</i> news articles and opinion pieces.</p>
 
-            <video class="lead-img" autoplay controls muted preload="metadata">
-               <source src="/images/chronicle/ask-chron-enrollment.mp4" type="video/mp4" alt="Screen recording of the AskChron enrollment and research assistant flow">
-            </video>
+            <video class="lead-img" src="/images/chronicle/ask-chron-lead.mp4" poster="/images/chronicle/ask-chron-lead-poster.webp" width="1600" height="786" aria-label="Screen recording of the AskChron enrollment and research assistant flow" data-autoplay controls muted playsinline preload="none"></video>
 
             <div class="case-roles">
               <p><strong>Role:</strong> <br>Lead Designer</p>
@@ -172,14 +143,12 @@
       <div class="case-section below-nav">
         <h2 class="section-title">More Work</h2>
         <div class="more-cards">
-          <related-work exclude="askchron"></related-work>
+          <case-list exclude="askchron"></case-list>
         </div>
       </div>
 
-    </div>
+    </main>
 
     <site-footer></site-footer>
-
-    <script src="/scripts/scripts.js"></script>
   </body>
 </html>

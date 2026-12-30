@@ -3,77 +3,44 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redesigning Chronicle.com | triemers-ux</title>
-    <link rel="stylesheet" href="/styles/casestudies.css">
+    <title>Redesigning Chronicle.com | Tori Riemersma</title>
+    <meta name="description" content="A design system that survived a mid-project rebrand, and the adaptive header we built with it.">
+    <meta property="og:title" content="Redesigning Chronicle.com | Tori Riemersma">
+    <meta property="og:description" content="A design system that survived a mid-project rebrand, and the adaptive header we built with it.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tr-ux.com/pages/chronicle-redesign.html">
+    <meta property="og:image" content="https://www.tr-ux.com/images/link-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles/casestudies.css">
+    <script src="/components/site-nav.js"></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
-    <script src="/components/case-studies-data.js"></script>
-    <script src="/components/related-work.js"></script>
-    <script src="/components/case-image.js"></script>
+    <script src="/components/case-studies-data.js" defer></script>
+    <script src="/components/case-list.js" defer></script>
+    <script src="/components/case-nav.js" defer></script>
+    <script src="/components/case-image.js" defer></script>
+    <script src="/components/before-after.js" defer></script>
+    <script src="/scripts/scripts.js" defer></script>
   </head>
   <body>
     <site-header></site-header>
 
-    <div class="case-study-wrapper">
+    <main class="case-study-wrapper">
 
       <div class="lead-block">
 
-        <div class="contents-section">
-          <h2 class="section-title contents-title">Contents</h2>
-          <div class="contents-items-wrapper">
-            <a href="#Overview" class="contents-item">
-              <div class="contents-link">
-                <p>Overview</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Problem" class="contents-item">
-              <div class="contents-link">
-                <p>The Problem</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Foundation" class="contents-item">
-              <div class="contents-link">
-                <p>Building the Foundation</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Rebrand" class="contents-item">
-              <div class="contents-link">
-                <p>The Rebrand</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Header" class="contents-item">
-              <div class="contents-link">
-                <p>The System in Action: The Header</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Impact" class="contents-item">
-              <div class="contents-link">
-                <p>Impact</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Learned" class="contents-item">
-              <div class="contents-link">
-                <p>What I Learned</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-          </div>
-        </div>
+        <case-nav></case-nav>
 
         <div class="case-contents">
           <div class="lead-content">
             <h1 class="case-title">Redesigning Chronicle.com</h1>
-            <h3 class="case-subhead">A design system that survived a mid-project rebrand, and the adaptive header we built with it.</h3>
+            <p class="case-subhead">A design system that survived a mid-project rebrand, and the adaptive header we built with it.</p>
 
-            <img class="lead-img" src="/images/chronicle/Chonicle-long-lead.png" alt="Laptop and phone showing the Chronicle.com homepage">
+            <img class="lead-img" src="/images/chronicle/chronicle-lead.webp" alt="Laptop and phone showing the Chronicle.com homepage" width="1600" height="800" fetchpriority="high">
 
             <div class="case-roles">
               <p><strong>Role:</strong> <br>Lead Product Designer</p>
@@ -123,20 +90,18 @@
 
           <p class="case-body">Instead of one big relaunch, we migrated module by module, starting with the most used. That let us test each component before deployment while editors kept publishing.</p>
 
-          <div class="slider-container">
-            <div class="slider">
-              <img src="/images/chronicle/List module before.png" class="before" alt="Legacy content list module">
-              <img src="/images/chronicle/List module after.png" class="after" alt="Redesigned content list module">
-              <div class="slider-handle"></div>
-            </div>
-          </div>
+          <before-after
+            before="/images/chronicle/list-module-before.webp" before-alt="Legacy content list module"
+            after="/images/chronicle/list-module-after.webp" after-alt="Redesigned content list module"
+            width="900" height="550"
+          ></before-after>
           <p class="caption-below">Content list module, before/after.</p>
 
           <h3>Making It Stick</h3>
 
           <p class="case-body">I wrote a Design QA guide covering color, type, spacing, component states, and accessibility. It became the shared reference for designers, developers, editorial, and marketing, and gave the UX team back hours every week.</p>
 
-          <case-image src="/images/chronicle/colors-1.png" alt="Color section of the design system in Figma, showing colors, values, usage guidelines, and associated variables">The colors page from the Design QA guide.</case-image>
+          <case-image src="/images/chronicle/qa-guide-colors.webp" alt="Color section of the design system in Figma, showing colors, values, usage guidelines, and associated variables" width="1010" height="1324">The colors page from the Design QA guide.</case-image>
         </div>
       </div>
 
@@ -158,7 +123,7 @@
 
           <p class="case-body">Every department had its own idea of what the header should feature. I led three workshops with business stakeholders and C-suite executives, with one rule: no proposing solutions. We talked only about goals, priorities, and user needs, and left with a ranked list everyone had agreed to.</p>
 
-          <case-image src="/images/chronicle/header-figjam.png" alt="Completed FigJam board showing the steps of the stakeholder design workshops">The FigJam board from the stakeholder workshops.</case-image>
+          <case-image src="/images/chronicle/header-workshops.webp" alt="Completed FigJam board showing the steps of the stakeholder design workshops" width="2574" height="696">The FigJam board from the stakeholder workshops.</case-image>
 
           <h3>What the Data Showed</h3>
 
@@ -168,11 +133,11 @@
 
           <p class="case-body">I designed a core header with full navigation for when readers arrive, and a slim header that replaces it on scroll. The slim header changes with the page: sharing and related content on articles, account options on account pages, and promoted content on the homepage.</p>
 
-          <case-image src="/images/chronicle/system-diagram.png" alt="Diagram of how the header changes to serve user objectives on different page types">How the header's states serve readers' goals on each page type.</case-image>
+          <case-image src="/images/chronicle/header-diagram.webp" alt="Diagram of how the header changes to serve user objectives on different page types" width="1118" height="662">How the header's states serve readers' goals on each page type.</case-image>
 
           <p class="case-body">On mobile, I chose simplicity over matching desktop feature for feature. The header appears only when readers scroll up, leaving more room to read. In testing, mobile users preferred the lighter version and could still find the navigation when they needed it.</p>
 
-          <case-image src="/images/chronicle/Mobile Header.png" alt="Mobile header with its navigation menu closed, then open">The mobile header, closed and open.</case-image>
+          <case-image src="/images/chronicle/mobile-header.webp" alt="Mobile header with its navigation menu closed, then open" width="1752" height="932">The mobile header, closed and open.</case-image>
         </div>
       </div>
 
@@ -181,13 +146,11 @@
         <div class="case-contents">
           <p class="case-body">The new Chronicle.com launched with one visual system, a larger set of reusable modules, and a header the team can test and adjust without rebuilding.</p>
 
-          <div class="slider-container">
-            <div class="slider">
-              <img src="/images/chronicle/chron-frost-before.png" class="before" alt="Chronicle.com homepage before the redesign, with legacy components">
-              <img src="/images/chronicle/chron-frost-after-1.png" class="after" alt="Chronicle.com homepage after the redesign, with new branding and modern components">
-              <div class="slider-handle"></div>
-            </div>
-          </div>
+          <before-after
+            before="/images/chronicle/homepage-before.webp" before-alt="Chronicle.com homepage before the redesign, with legacy components"
+            after="/images/chronicle/homepage-after.webp" after-alt="Chronicle.com homepage after the redesign, with new branding and modern components"
+            width="1600" height="982"
+          ></before-after>
           <p class="caption-below">The homepage, before/after.</p>
 
           <!-- TODO (Tori): add 1-2 measured results if you have them, e.g. dev or QA time saved, header clicks, recirculation, modules shipped -->
@@ -217,14 +180,12 @@
       <div class="case-section below-nav">
         <h2 class="section-title">More Work</h2>
         <div class="more-cards">
-          <related-work exclude="chronicle-design-system"></related-work>
+          <case-list exclude="chronicle-design-system"></case-list>
         </div>
       </div>
 
-    </div>
+    </main>
 
     <site-footer></site-footer>
-
-    <script src="/scripts/scripts.js"></script>
   </body>
 </html>

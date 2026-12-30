@@ -4,7 +4,7 @@ class SiteFooter extends HTMLElement {
       <div class="footer-container">
         <footer>
           <div class="footer-left">
-            <a href="/" class="logo">TR</a>
+            <a href="/" class="logo" aria-label="Tori Riemersma, home">TR</a>
             <a href="mailto:triemers12@gmail.com" class="footer-email">triemers12@gmail.com</a>
           </div>
           <nav class="footer-nav">

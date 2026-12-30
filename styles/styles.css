@@ -1,98 +1,168 @@
-/* global/root */
+/*
+   SHARED DESIGN SYSTEM
+   Tokens, base elements and anything used on more than one kind of page.
+   Page stylesheets should only hold layout that is unique to that page.
+ */
+
+/* ── Tokens ──────────────────────────────────────────────── */
 :root {
-    --fontFamily: 'Helvetica', sans-serif;
+    /* Color */
     --bgColor: #fafafa;
     --primaryTextColor: #333333;
     --secondaryTextColor: #4d4d4d;
-    --linkTextColor: #CC5500;
-    --accentOne: #CC5500;
-    --black: #333333;
+    --linkTextColor: #cc5500;
+    --overlayColor: rgba(0, 0, 0, 0.9);
     --border: 2px solid #666666;
-    --fontSizeXL: 3.75rem; /* h1, 60px */
-    --fontSizeL: 2rem; /* 32px, subheaders */
-    --fontSizeSubhead: 1.5rem; /* 24px, subheadings inside case study sections */
-    --fontSizeM: 1.25rem; /* 20px descriptions */
-    --fontSizeS: 1.125rem; /* 18px contents, body, nav */
-    --fontSizeXS: 14px;
-    --fontSizeXXS: .75rem; /* 12px captions */
     --borderRadius: 0px;
-    --contentMaxWidth: 800px; /* case study body copy, images, roles */
+
+    /* Type */
+    --fontFamily: 'Helvetica', sans-serif;
+    --fontSizeXL: 3.75rem; /* 60px, page titles */
+    --fontSizeL: 2rem; /* 32px, section titles */
+    --fontSizeSubhead: 1.5rem; /* 24px, subheadings inside a section */
+    --fontSizeM: 1.25rem; /* 20px, intro lines */
+    --fontSizeS: 1.125rem; /* 18px, body and nav */
+    --fontSizeXS: 0.875rem; /* 14px, captions, details, buttons */
+
+    /* Space: small gaps join related items, large gaps start a new topic */
+    --spaceTight: 8px; /* image to caption, between list items */
+    --spaceLabel: 12px; /* heading or label to the text it introduces */
+    --spaceText: 20px; /* between paragraphs */
+    --spaceMedia: 32px; /* around images */
+    --spaceBlock: 40px; /* between columns and cards */
+    --spaceTopic: 56px; /* before a subheading */
+    --spaceSection: 60px; /* between sections */
+    --pageGutter: 60px; /* left and right page edge */
+
+    /* Size */
+    --contentMaxWidth: 800px; /* case study text and images */
 }
 
+@media screen and (max-width: 768px) {
+    :root {
+        --spaceTopic: 44px;
+        --spaceSection: 40px;
+        --pageGutter: 20px;
+    }
+}
+
+/* ── Base elements ───────────────────────────────────────── */
 body {
-    font-family: var(--fontFamily);
-    background-color: var(--bgColor);
-    color: var(--primaryTextColor);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-}
-
-/* typography */
-.subhead {
     font-family: var(--fontFamily);
     color: var(--primaryTextColor);
+    background-color: var(--bgColor);
+}
+
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: var(--fontSizeXL);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
     font-size: var(--fontSizeL);
-}
-
-.description {
-    font-family: var(--fontFamily);
-    color: var(--primaryTextColor);
-    font-size: var(--fontSizeS);
-}
-
-p, h1, h2, li {
-    font-family: var(--fontFamily);
-    color: var(--primaryTextColor);
-    text-decoration: none;
     font-weight: 400;
     line-height: 1.65;
 }
 
+h3 {
+    font-size: var(--fontSizeSubhead);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+p,
+li {
+    font-size: var(--fontSizeS);
+    line-height: 1.65;
+}
+
 a {
-    font-family: var(--fontFamily);
     color: var(--linkTextColor);
     text-decoration: none;
-    font-weight: 400;
-    line-height: 1.5;
 }
 
 a:hover {
     text-decoration: underline;
 }
 
-p {
-    font-size: var(--fontSizeS);
-    display: inline;
-    max-width: 700px;
+:focus-visible {
+    outline: 2px solid var(--primaryTextColor);
+    outline-offset: 3px;
 }
 
-h1 {
-    font-family: var(--fontFamily);
-    color: var(--primaryTextColor);
-    font-size: var(--fontSizeXL);
+/* ── Shared pieces ───────────────────────────────────────── */
+
+/* Four-column page row: a side column, with content spanning the next two */
+.grid-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 var(--spaceBlock);
+    align-items: start;
+    padding-inline: var(--pageGutter);
 }
 
-h2 { /* check that this includes the case study headers? */
-    font-family: var(--fontFamily);
-    color: var(--primaryTextColor);
+.grid-main {
+    grid-column: 2 / 4;
+}
+
+.side-label {
     font-size: var(--fontSizeL);
-    margin: 0;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    text-transform: lowercase;
 }
 
-h3 {
+.arrow {
+    display: inline-block;
+    transition: transform 300ms 150ms;
+}
+
+a:hover > .arrow,
+a:hover h2 > .arrow {
+    transform: translateX(24px);
+}
+
+.button {
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 16px;
+    border: var(--border);
+    border-radius: var(--borderRadius);
     font-family: var(--fontFamily);
-    font-size: var(--fontSizeM);
-    font-weight: bold;
-    line-height: 1.4;
+    font-size: var(--fontSizeXS);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--primaryTextColor);
+    background: var(--bgColor);
+    cursor: pointer;
+    transition: opacity 0.3s ease, background 0.2s ease, color 0.2s ease;
 }
 
+.button:hover {
+    color: var(--bgColor);
+    background: var(--primaryTextColor);
+}
 
-/*header/footer*/
-.header-container, .footer-container {
-    max-width: 100%;
-    margin: 0;
-    padding: 0 60px;
+/* ── Header and footer ───────────────────────────────────── */
+.header-container,
+.footer-container {
+    padding: 0 var(--pageGutter);
 }
 
 .header-container {
@@ -103,118 +173,140 @@ h3 {
     border-top: var(--border);
 }
 
- header, footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-        }
+header,
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
 
 .logo {
     font-size: var(--fontSizeM);
-    font-weight: bold;
-    text-decoration: none;
-    color: var(--black);
+    font-weight: 700;
+    line-height: 1.5;
     letter-spacing: 0.1em;
+    color: var(--primaryTextColor);
+}
+
+.nav-menu,
+.footer-nav {
+    display: flex;
+    gap: var(--spaceBlock);
+}
+
+.nav-link,
+.footer-link,
+.footer-email {
+    font-size: var(--fontSizeS);
+    line-height: 1.5;
+    color: var(--primaryTextColor);
+}
+
+.nav-link,
+.footer-link {
     text-transform: uppercase;
 }
 
- .nav-menu, .footer-nav {
-            display: flex;
-            gap: 40px;
-        }
-
-.nav-link, .footer-link {
-            text-decoration: none;
-            color: var(--black);
-            font-size: var(--fontSizeS);
-            text-transform: uppercase;
-        }
-
-.nav-link:hover {
-    color: #666;
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spaceText);
 }
 
 .hamburger {
     display: none;
-    cursor: pointer;
 }
 
-/* footer */
-
-
-.footer-email {
-            font-size: var(--fontSizeS);
-            color: var(--black);
-        }
-
-.footer-left {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-/*media queries*/
 @media screen and (max-width: 768px) {
-
-    .header-container, .footer-container {
-        max-width: 100%;
-        padding: 0px 10px;
+    .grid-row {
+        grid-template-columns: 1fr;
+        row-gap: var(--spaceLabel);
     }
 
-    .nav-menu {
-        position: fixed;
-        border: 1px solid #333333;
-        padding: 72px 26px 26px 26px;
-        top: 0;
-        right: -100%;
-        width: 30%;
-        height: auto;
-        background: var(--bgColor);
-        flex-direction: column;
-        align-items: end;
-        gap: 20px;
-        transition: right 0.3s ease;
-        z-index: 100;
-    }
-    .nav-menu.active {
-        right: 0;
+    .grid-main {
+        grid-column: 1;
     }
 
+    /* The padding makes a 44px touch target; the margin cancels it visually */
     .hamburger {
         display: block;
+        position: relative;
         z-index: 101;
+        margin: -12px;
+        padding: 14px 12px;
+        border: none;
+        background: none;
+        cursor: pointer;
     }
 
     .hamburger span {
         display: block;
         width: 20px;
         height: 2px;
-        background: #333333;
-        margin: 5px 0;
-        transition: all 0.3s ease;
+        background: var(--primaryTextColor);
+        transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    .hamburger.active span:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
+    .hamburger span + span {
+        margin-top: 5px;
     }
 
-    .hamburger.active span:nth-child(2) {
+    .hamburger[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(2) {
         opacity: 0;
     }
-.hamburger.active span:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
+
+    .hamburger[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 100;
+        flex-direction: column;
+        align-items: end;
+        gap: var(--spaceText);
+        padding: 72px 26px 26px;
+        border: var(--border);
+        background: var(--bgColor);
+        /* Hidden, not just off screen, so it can't be reached by keyboard */
+        visibility: hidden;
+        transform: translateX(100%);
+        transition: transform 0.3s ease, visibility 0.3s;
+    }
+
+    .hamburger[aria-expanded="true"] + .nav-menu {
+        visibility: visible;
+        transform: none;
     }
 
     footer {
-        display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
         gap: 10px;
     }
-    .footer-nav {
-        gap: 60px;
+}
+
+/* ── Motion preference ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
+}
+
+/* ── Not found page ──────────────────────────────────────── */
+.not-found {
+    padding: var(--spaceSection) var(--pageGutter);
+}
+
+.not-found p {
+    margin-top: var(--spaceText);
 }

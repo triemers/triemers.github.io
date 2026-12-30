@@ -3,90 +3,48 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>triemers-ux</title>
-    <link rel="stylesheet" href="./styles/styles.css">
-    <link rel="stylesheet" href="./styles/index.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
-    <script src="/components/site-header.js"></script>
+    <title>Tori Riemersma | Product Designer &amp; Engineer</title>
+    <meta name="description" content="Tori Riemersma designs and builds accessible, maintainable products, design systems, and AI tools.">
+    <meta property="og:title" content="Tori Riemersma | Product Designer &amp; Engineer">
+    <meta property="og:description" content="Tori Riemersma designs and builds accessible, maintainable products, design systems, and AI tools.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tr-ux.com/">
+    <meta property="og:image" content="https://www.tr-ux.com/images/link-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/index.css">
+    <script src="/components/site-nav.js"></script>
     <script src="/components/site-footer.js"></script>
-    <script src="/components/case-card.js"></script>
+    <script src="/components/case-studies-data.js"></script>
+    <script src="/components/case-list.js"></script>
+    <script src="/scripts/scripts.js" defer></script>
   </head>
-  <body>
-    <site-header></site-header>
+  <body class="home-page">
 
-    <main class="home-wrapper">
+    <main>
 
       <!-- Name hero -->
       <section class="name-section">
         <h1 class="home-title">Tori Riemersma</h1>
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <nav class="home-nav nav-menu">
-          <a href="/pages/about.html" class="nav-link">About</a>
-          <a href="/files/ResumeLong.pdf" class="nav-link" target="_blank">Resume</a>
-        </nav>
+        <site-nav></site-nav>
       </section>
 
-      <!-- Intro: vertical label | role | bio -->
-      <section class="intro-section">
-<div class="intro-role">
-          <p>Product Designer & Engineer</p>
-        </div>
-        <div class="intro-bio">
-          <p>Solving problems through design and code for the past 5 years. Most recently at Pay Ready, working on B2B financial software for property management. Previously at Chronicle.com, working on their design system and AI research assistant. Also built the e-commerce site and live UX for Lost Canyon Imports.</p>
-        </div>
+      <!-- Intro: role | bio -->
+      <section class="intro-section grid-row">
+        <p class="side-label">Product Designer & Engineer</p>
+        <p class="grid-main">Solving problems through design and code for the past 5 years. Most recently at Pay Ready, working on B2B financial software for property management. Previously at Chronicle.com, working on their design system and AI research assistant. Also built the e-commerce site and live UX for Lost Canyon Imports.</p>
       </section>
 
-      <!-- Cases: uniform 4-column grid -->
+      <!-- Work: edit in components/case-studies-data.js -->
       <section class="cases-section">
-
-        <div class="cases-grid">
-          <case-card
-            number="01"
-            href="/pages/askchron.html"
-            title="AskChron"
-            description="AI-powered research assistant trained on more than 130,000 Chronicle news articles and opinion pieces"
-            media-type="image"
-            src="/images/chronicle/ask-chron.png"
-          ></case-card>
-
-          <case-card
-            number="02"
-            href="/pages/chronicle-header.html"
-            title="Header Redesign"
-            description="A context-aware header system designed through stakeholder workshops that serves users' goals on different page types"
-            media-type="video"
-            src="/images/chronicle/header43full.mp4"
-            poster="/images/chronicle/Header card still.png"
-          ></case-card>
-
-          <case-card
-            number="03"
-            href="/pages/lostcanyonimports.html"
-            title="Lost Canyon Imports"
-            description="A sustainable ecommerce site focused on endangered traditional crafts and the communities that make them"
-            media-type="video"
-            src="/images/lostcanyon/LCI card lead.mp4"
-            poster="/images/lostcanyon/LCI card still.png"
-          ></case-card>
-
-          <case-card
-            number="04"
-            href="/pages/chronicle-design-system.html"
-            title="Design System"
-            description="A year-long CMS redesign that eliminated technical debt and established a scalable design system"
-            media-type="image"
-            src="/images/designsyscard.png"
-          ></case-card>
-        </div>
-
+        <case-list class="case-grid" layout="card"></case-list>
       </section>
 
       <!-- Resume -->
-      <section class="resume-section">
+      <section class="resume-section grid-row">
         <div class="resume-item">
           <h2>Education</h2>
           <p><strong>MPS UX Design,</strong> Maryland Institute College of Art, 2021–2022</p>
@@ -106,6 +64,5 @@
     </main>
 
     <site-footer></site-footer>
-    <script src="/scripts/scripts.js"></script>
   </body>
 </html>

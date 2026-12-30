@@ -3,83 +3,44 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chronicle.com - CMS Redesign | triemers-ux</title>
-    <link rel="stylesheet" href="/styles/casestudies.css">
+    <title>Design System | Tori Riemersma</title>
+    <meta name="description" content="A year-long Chronicle.com CMS redesign that eliminated technical debt and established a scalable design system.">
+    <meta property="og:title" content="Design System | Tori Riemersma">
+    <meta property="og:description" content="A year-long Chronicle.com CMS redesign that eliminated technical debt and established a scalable design system.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tr-ux.com/pages/chronicle-design-system.html">
+    <meta property="og:image" content="https://www.tr-ux.com/images/link-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles/casestudies.css">
+    <script src="/components/site-nav.js"></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
-    <script src="/components/case-studies-data.js"></script>
-    <script src="/components/related-work.js"></script>
-    <script src="/components/case-image.js"></script>
+    <script src="/components/case-studies-data.js" defer></script>
+    <script src="/components/case-list.js" defer></script>
+    <script src="/components/case-nav.js" defer></script>
+    <script src="/components/case-image.js" defer></script>
+    <script src="/components/before-after.js" defer></script>
+    <script src="/scripts/scripts.js" defer></script>
   </head>
   <body>
     <site-header></site-header>
 
-    <div class="case-study-wrapper">
+    <main class="case-study-wrapper">
 
 <!---working area-->
   <div class="lead-block">
 
-    <div class="contents-section">
-        <h2 class="section-title contents-title">Contents</h2>
-        <div class="contents-items-wrapper">
-          <a href="#Challenge" class="contents-item">
-            <div class="contents-link">
-              <p>The Challenge</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#Research" class="contents-item">
-            <div class="contents-link">
-              <p>Research & Discovery</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#Strategy" class="contents-item">
-            <div class="contents-link">
-              <p>Design Strategy</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#Rebrand" class="contents-item">
-            <div class="contents-link">
-              <p>The Plot Twist: Mid-Project Rebrand</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#QA" class="contents-item">
-            <div class="contents-link">
-              <p>Design QA Standards</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#Implementation" class="contents-item">
-            <div class="contents-link">
-              <p>Implementation & Training</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#Result" class="contents-item">
-            <div class="contents-link">
-              <p>The Result</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-          <a href="#Learned" class="contents-item">
-            <div class="contents-link">
-              <p>What I Learned</p>
-              <div class="arrow">→</div>
-            </div>
-          </a>
-      </div>
-    </div>
+    <case-nav></case-nav>
 
       <div class="case-contents">
         <div class="lead-content">
           <h1 class="case-title">CMS Redesign & Design System - Chronicle.com</h1>
-          <h3 class="case-subhead">Designing and improving digital products for higher education journalism and data hub <i>The Chronicle of Higher Education</i></h3>
-          <img class="lead-img" src="/images/chronicle/Chonicle-long-lead.png" alt="a macbook and phone showing screenshots of the home page of chronicle.com">
+          <p class="case-subhead">Designing and improving digital products for higher education journalism and data hub <i>The Chronicle of Higher Education</i></p>
+          <img class="lead-img" src="/images/chronicle/chronicle-lead.webp" alt="a macbook and phone showing screenshots of the home page of chronicle.com" width="1600" height="800" fetchpriority="high">
           <div class="case-roles">
             <p><strong>Role:</strong> <br> Lead Product Designer</p>
             <p><strong>Timeline:</strong> <br> August 2023 - September 2024</p>
@@ -147,32 +108,26 @@
           </ul>
 
           <!--before/after sliders -->
-          <div class="slider-container">
-            <div class="slider">
-              <img src="/images/chronicle/List module before.png" class="before" alt="Legacy content list module">
-              <img src="/images/chronicle/List module after.png" class="after" alt="post-redesign content list module">
-              <div class="slider-handle"></div>
-            </div>
-          </div>
+          <before-after
+            before="/images/chronicle/list-module-before.webp" before-alt="Legacy content list module"
+            after="/images/chronicle/list-module-after.webp" after-alt="post-redesign content list module"
+            width="900" height="550"
+          ></before-after>
           <p class="caption-below">Content list modules, before/after.</p>
 
-          <div class="slider-container">
-            <div class="slider">
-              <img src="/images/chronicle/author card before.png" class="before" alt="Legacy author bio card module">
-              <img src="/images/chronicle/author card after.png" class="after" alt="post-redesign author bio card module">
-              <div class="slider-handle"></div>
-            </div>
-          </div>
+          <before-after
+            before="/images/chronicle/author-card-before.webp" before-alt="Legacy author bio card module"
+            after="/images/chronicle/author-card-after.webp" after-alt="post-redesign author bio card module"
+            width="900" height="246"
+          ></before-after>
           <p class="caption-below">Author bio cards, before/after.</p>
 
 
-          <div class="slider-container">
-            <div class="slider">
-              <img src="/images/chronicle/newsletters before.png" class="before" alt="original featured newsletters module">
-              <img src="/images/chronicle/Newsletters after.png" class="after" alt="Sleeker post-redesign featured newsletter module">
-              <div class="slider-handle"></div>
-            </div>
-          </div>
+          <before-after
+            before="/images/chronicle/newsletters-before.webp" before-alt="original featured newsletters module"
+            after="/images/chronicle/newsletters-after.webp" after-alt="Sleeker post-redesign featured newsletter module"
+            width="900" height="362"
+          ></before-after>
           <p class="caption-below">Featured newsletter module, before/after.</p>
 
           <p class="case-body">We tackled these modules roughly in order of most-used to least, leaving some that were not yet in use for post-launch.</p>
@@ -196,7 +151,7 @@
         <div class="case-contents">
           <p class="case-body">To ensure consistency across the redesign, I developed comprehensive Design QA documentation used company-wide. This guide covered color usage and accessibility requirements, typography specifications and hierarchy rules, spacing and layout grid systems, component states and interactive behavior, and responsive breakpoint standards.</p>
 
-          <case-image src="/images/chronicle/colors-1.png" alt="Figma screenshot that shows the color section of the new design system, displaying colors, values, usage guidelines, and associated variables">The colors page from the Design QA guide</case-image>
+          <case-image src="/images/chronicle/qa-guide-colors.webp" alt="Figma screenshot that shows the color section of the new design system, displaying colors, values, usage guidelines, and associated variables" width="1010" height="1324">The colors page from the Design QA guide</case-image>
         
           <p class="case-body"> The Design QA guide became the source of truth for designers, developers, editorial staff, and the marketing team - really, anyone who touched our digital products.</p>
           <p class="case-body"> Having specific guidelines and an easy-to-use reference greatly minimized the design and accessibility errors across the company's digital products, and gave back hours of time weekly to the UX team. </p>
@@ -227,13 +182,11 @@
         <div class="case-contents">
           <p class="case-body">The redesigned Chronicle.com launched with a modern, cohesive visual system and a wider library of usable modules that better serves both our readers and editorial teams.</p>
 
-          <div class="slider-container">
-            <div class="slider">
-              <img src="/images/chronicle/chron-frost-before.png" class="before" alt="Pre-redesign Chronicle.com homepage showing legacy component designs">
-              <img src="/images/chronicle/chron-frost-after-1.png" class="after" alt="Post-redesign homepage, showing the bolder new branding and modern components">
-              <div class="slider-handle"></div>
-            </div>
-          </div>
+          <before-after
+            before="/images/chronicle/homepage-before.webp" before-alt="Pre-redesign Chronicle.com homepage showing legacy component designs"
+            after="/images/chronicle/homepage-after.webp" after-alt="Post-redesign homepage, showing the bolder new branding and modern components"
+            width="1600" height="982"
+          ></before-after>
           <p class="caption-below">A before and after view of The Chronicle's homepage.</p>
 
           <p class="case-body case-label"><strong>What changed:</strong></p>
@@ -266,14 +219,12 @@
       <div class="case-section below-nav">
         <h2 class="section-title">More Work</h2>
         <div class="more-cards">
-          <related-work exclude="chronicle-design-system"></related-work>
+          <case-list exclude="chronicle-design-system"></case-list>
         </div>
       </div>
 
-    </div>  
+    </main>
 
     <site-footer></site-footer>
-
-    <script src="/scripts/scripts.js"></script>
   </body>
 </html>

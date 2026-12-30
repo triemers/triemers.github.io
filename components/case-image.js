@@ -1,37 +1,65 @@
-// Renders an .myImg + lightbox .myModal + .caption-below triplet from a
-// single tag, replacing the ~6-line block that was previously hand-copied
-// for every image on a case study page.
+// An image with a caption that opens full size when clicked.
 //
-// Usage: <case-image src="..." alt="...">Caption shown below the image</case-image>
+// Usage: <case-image src="..." alt="..." width="1600" height="900">Caption</case-image>
 //
-// Note: the modal's .modal-caption text is always overwritten with the
-// image's alt text on click (see scripts.js), so there's no separate
-// "modal caption" attribute here - the alt text IS the modal caption.
+// width and height are the file's real size. They reserve space on the page so
+// nothing jumps while images load. The alt text is also shown in the lightbox.
+const MAX_IMAGE_WIDTH = 800;
+const MAX_IMAGE_HEIGHT = 600;
+
 class CaseImage extends HTMLElement {
   connectedCallback() {
     const src = this.getAttribute('src');
     const alt = this.getAttribute('alt') || '';
-    const caption = this.textContent.trim();
+    const width = Number(this.getAttribute('width'));
+    const height = Number(this.getAttribute('height'));
+    const scale = Math.min(1, MAX_IMAGE_WIDTH / width, MAX_IMAGE_HEIGHT / height);
 
-    this.innerHTML = `
-      <img class="myImg" src="${src}" alt="${alt}">
-      <div class="myModal modal">
-        <span class="close">&times;</span>
-        <img class="modal-content" src="${src}" alt="${alt}">
-        <div class="modal-caption">${alt}</div>
-      </div>
-      <p class="caption-below">${caption}</p>
-    `;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'image-button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => openLightbox(src, alt));
 
-    // While the page is still being parsed, this runs before the caption text
-    // has been read, so it lands after the markup above. Move it into place.
-    if (!caption && document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        const captionEl = this.querySelector('.caption-below');
-        while (captionEl.nextSibling) captionEl.append(captionEl.nextSibling);
-      }, { once: true });
+    const img = new Image();
+    img.loading = 'lazy';
+    img.alt = alt;
+    if (width && height) {
+      img.width = Math.round(width * scale);
+      img.height = Math.round(height * scale);
     }
+    img.src = src;
+    button.append(img);
+
+    const caption = document.createElement('p');
+    caption.className = 'caption-below';
+    caption.append(...this.childNodes);
+
+    this.replaceChildren(button, caption);
   }
+}
+
+// One dialog is shared by every image on the page. The browser handles Escape,
+// keeps focus inside, and returns focus to the image when it closes.
+let lightbox;
+
+function openLightbox(src, alt) {
+  if (!lightbox) {
+    lightbox = document.createElement('dialog');
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('aria-label', 'Full size image');
+    lightbox.innerHTML = '<button class="button" type="button">Close ×</button><img alt=""><p></p>';
+    lightbox.addEventListener('click', e => {
+      if (e.target.tagName !== 'IMG') lightbox.close();
+    });
+    document.body.append(lightbox);
+  }
+
+  const img = lightbox.querySelector('img');
+  img.src = src;
+  img.alt = alt;
+  lightbox.querySelector('p').textContent = alt;
+  lightbox.showModal();
 }
 
 customElements.define('case-image', CaseImage);

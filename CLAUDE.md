@@ -5,83 +5,47 @@ Portfolio site for Tori Riemersma, lead product designer. Visual language: Josef
 ## File map
 
 ```
-index.html                        # Home page
+index.html                 # Home page
+404.html                   # Must stay in the root for GitHub Pages to use it
 pages/
   about.html
-  chronicle-header.html           # Case study: Chronicle header redesign
-  chronicle-design-system.html    # Case study: Chronicle design system
-  lostcanyonimports.html          # Case study: Lost Canyon Imports e-commerce
-  pay-ready.html                  # Password-gated case study: Pay Ready (shell only)
-  pay-ready.enc.json              # Encrypted content, generated: don't edit
-  404.html
-components/
-  site-header.js                  # <site-header> web component
-  site-footer.js                  # <site-footer> web component
-  case-card.js                    # <case-card> web component (attrs: number, href, target, title, description, media-type, src, poster)
+  askchron.html, chronicle-header.html, chronicle-design-system.html,
+  lostcanyonimports.html   # Case studies
+  chronicle-redesign.html  # Combined Chronicle case study: draft, not linked yet
+  pay-ready.html           # Password-gated shell
+  pay-ready.enc.json       # Encrypted content, generated: don't edit
+components/                # One custom element per file, no build step
+  case-studies-data.js     # The list of case studies: edit titles, order, thumbnails here
+  case-list.js             # <case-list>: home cards (layout="card") and More Work
+  case-nav.js              # <case-nav>: Contents list, built from .case-section[id] titles
+  case-image.js            # <case-image>: captioned image + lightbox
+  before-after.js          # <before-after>: comparison slider
+  case-gate.js             # <case-gate>: password form and decryption
+  site-nav.js, site-header.js, site-footer.js
 styles/
-  styles.css                      # Global tokens + typography + header/footer + media queries
-  index.css                       # Home page layout only
-  casestudies.css                 # Case study layout + image modal + before/after slider
-scripts/
-  scripts.js                      # Image modals, before/after slider drag, IntersectionObserver scroll-in
-files/
-  ResumeLong.pdf
-images/
-  about/                          # Headshots + personal photos
-  chronicle/                      # Chronicle case study assets (png, mp4, gif)
-  lostcanyon/                     # LCI case study assets (png, mp4)
-  *.png                           # Card thumbnails for home grid
+  styles.css               # Tokens, base elements, shared pieces, header/footer
+  index.css, about.css, casestudies.css, case-gate.css   # Layout unique to each page type
+scripts/scripts.js         # Video autoplay, scroll-in, back to top
+tools/encrypt-case.mjs     # Encrypts private case studies
+favicon.svg/.ico, apple-touch-icon.png, images/link-preview.png
 ```
 
-## Design tokens (styles/styles.css :root)
+## Design system
 
-| Token | Value |
-|---|---|
-| --fontFamily | 'Helvetica', sans-serif |
-| --bgColor | #fafafa |
-| --primaryTextColor | #333333 |
-| --secondaryTextColor | #666666 |
-| --linkTextColor | #582630 |
-| --accentOne | #CC5500 (burnt orange) |
-| --black | #333333 |
-| --border | 2px solid #cecdcd |
-| --borderRadius | 0px |
-| --fontSizeXL | 3.75rem (60px) — h1 |
-| --fontSizeL | 2rem (32px) — subheads |
-| --fontSizeM | 1.25rem (20px) — descriptions |
-| --fontSizeS | 1.125rem (18px) — body/nav |
-| --fontSizeXS | 14px |
-| --fontSizeXXS | 0.75rem (12px) — captions |
+- All tokens live in `:root` in `styles/styles.css`, with comments. Use them instead of raw colors, font sizes or spacing.
+- Spacing goes from `--spaceTight` (8px) to `--spaceSection` (60px): small gaps join related items, large gaps start a new topic.
+- Shared classes: `.grid-row` / `.grid-main` (4-column page row), `.side-label`, `.arrow`, `.button`.
+- In case studies, `.case-contents` children have no margins of their own. The FLOW rules in `casestudies.css` set every gap, so never add `<br>` for spacing. A bold label above a list gets `class="case-body case-label"`.
 
-## Home page layout (index.css)
+## Images and video
 
-4-column grid throughout. Sections separated by `var(--border)` horizontal rules.
-
-1. `.name-section` — full-width, `TORI RIEMERSMA` uppercase with letter-spacing
-2. `.intro-section` — 4-col grid: col 1 = `.intro-role` (accent left-border), cols 2–4 = `.intro-bio`
-3. `.cases-section` — `.cases-grid` 4-col grid, each `<case-card>` separated by left-border dividers
-4. `.resume-section` — 3-col grid: Resume link / Education / Experience
-
-## Case study layout (casestudies.css)
-
-`.case-study-wrapper` (margin: 60px) contains:
-- `.lead-block` — flex row: `.contents-section` (sticky sidebar, 25% width) + `.lead-content`
-- `.case-section` — repeating sections, same sidebar/content pattern, border-top dividers
-
-Scroll-in animation: `.case-body`, `.myImg`, `.card-img`, `.slider-container` start `opacity:0 / translateY(30px)`, get `.visible` class from IntersectionObserver in scripts.js.
-
-Image modal: `.myImg` → `.myModal` / `.modal-content`. Triggered in scripts.js.
-
-Before/after slider: `.slider-container` > `.slider` > `.before` + `.after` + `.slider-handle`. Drag logic in scripts.js.
+- Use WebP at up to 1600px wide (2000px if it needs to be read in the lightbox); cards are 960x720. Always set `width` and `height` to the real file size.
+- Videos: H.264 mp4, no audio, `+faststart`, 960px wide for cards and 1600px for leads. Use `data-autoplay preload="none"` and a poster made from the first frame.
 
 ## Password-protected case studies
 
 This repo is public, so private case studies are only committed encrypted. Edit `private/<name>.html` (gitignored), then run `node tools/encrypt-case.mjs <name>` to regenerate `pages/<name>.enc.json`. The password is `CASE_PASSWORD` in `.env` (gitignored). `<case-gate>` decrypts in the browser. Put images in `private/` and reference them as `src="./name.png"` so they are encrypted too; never put them in `images/`.
 
-## Known issues / tech debt
-
-- `p { display: inline }` globally in styles.css forces every section to override it back to `block`
-
 ## Git
 
-Active branch: `2026-may-portfolio-update`. Remote: origin (GitHub Pages).
+Remote: origin (GitHub Pages, public). `main` is the live site.

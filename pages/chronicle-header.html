@@ -3,79 +3,44 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chronicle.com - Header Redesign | triemers-ux</title>
-    <link rel="stylesheet" href="/styles/casestudies.css">
+    <title>Header Redesign | Tori Riemersma</title>
+    <meta name="description" content="A context-aware header system for Chronicle.com that serves users&#x27; goals on different page types.">
+    <meta property="og:title" content="Header Redesign | Tori Riemersma">
+    <meta property="og:description" content="A context-aware header system for Chronicle.com that serves users&#x27; goals on different page types.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tr-ux.com/pages/chronicle-header.html">
+    <meta property="og:image" content="https://www.tr-ux.com/images/link-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles/casestudies.css">
+    <script src="/components/site-nav.js"></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
-    <script src="/components/case-studies-data.js"></script>
-    <script src="/components/related-work.js"></script>
-    <script src="/components/case-image.js"></script>
+    <script src="/components/case-studies-data.js" defer></script>
+    <script src="/components/case-list.js" defer></script>
+    <script src="/components/case-nav.js" defer></script>
+    <script src="/components/case-image.js" defer></script>
+    <script src="/components/before-after.js" defer></script>
+    <script src="/scripts/scripts.js" defer></script>
   </head>
   <body>
     <site-header></site-header>
 
-    <div class="case-study-wrapper">
+    <main class="case-study-wrapper">
 
 
       <div class="lead-block">
 
-        <div class="contents-section">
-          <h2 class="section-title contents-title">Contents</h2>
-          <div class="contents-items-wrapper">
-            <a href="#Challenge" class="contents-item">
-              <div class="contents-link">
-                <p>The Challenge</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Research" class="contents-item">
-              <div class="contents-link">
-                <p>Research & Analysis</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Restart" class="contents-item">
-              <div class="contents-link">
-                <p>Stakeholder Workshops</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Solution" class="contents-item">
-              <div class="contents-link">
-                <p>The Solution: A Responsive Header System</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Mobile" class="contents-item">
-              <div class="contents-link">
-                <p>Mobile Version</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Result" class="contents-item">
-              <div class="contents-link">
-                <p>The Result</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-            <a href="#Learned" class="contents-item">
-              <div class="contents-link">
-                <p>What I Learned</p>
-                <div class="arrow">→</div>
-              </div>
-            </a>
-          </div>
-      </div>
+        <case-nav></case-nav>
 
       <div class="case-contents">
         <div class="lead-content">
           <h1 class="case-title">Header Redesign - Chronicle.com</h1>
-          <h3 class="case-subhead">A context-aware header system designed through stakeholder workshops that serves users' goals on different page types</h3>
-          <video class="lead-img" autoplay controls muted preload="metadata">
-             <source src="/images/chronicle/header169.mp4" type="video/mp4" alt="Screenshot of the new Chronicle.com header on the homepage">
-          </video>
+          <p class="case-subhead">A context-aware header system designed through stakeholder workshops that serves users' goals on different page types</p>
+          <video class="lead-img" src="/images/chronicle/header-lead.mp4" poster="/images/chronicle/header-lead-poster.webp" width="1600" height="900" aria-label="Screenshot of the new Chronicle.com header on the homepage" data-autoplay controls muted playsinline preload="none"></video>
 
           <div class="case-roles">
             <p><strong>Role:</strong> <br>Lead Product Designer</p>
@@ -137,7 +102,7 @@
             <li>Define success metrics that would guide design decisions</li>
           </ul>
 
-          <case-image src="/images/chronicle/header-figjam.png" alt="Screenshot of a Figjam board that has been completed showing a step by step of the stakeholder design workshops">Figjam showing the process of the stakeholder design workshops.</case-image>
+          <case-image src="/images/chronicle/header-workshops.webp" alt="Screenshot of a Figjam board that has been completed showing a step by step of the stakeholder design workshops" width="2574" height="696">Figjam showing the process of the stakeholder design workshops.</case-image>
 
           <h3>Workshop Outcomes</h3>
           <p class="case-body">We emerged from these workshops with firm requirements, clear scope, and most importantly, a prioritized list of goals that everyone had agreed upon. This alignment proved invaluable later when making difficult trade-off decisions during the design process and helped avoid scope creep.</p>
@@ -166,7 +131,7 @@
             <li>We can A/B test different slim header configurations without rebuilding the entire header</li>
           </ul>
 
-          <case-image src="/images/chronicle/system-diagram.png" alt="A diagram of how the header might change to serve user objectives on different page types.">The diagram of how the new header and its states work to better serve user objectives depending on page type.</case-image>
+          <case-image src="/images/chronicle/header-diagram.webp" alt="A diagram of how the header might change to serve user objectives on different page types." width="1118" height="662">The diagram of how the new header and its states work to better serve user objectives depending on page type.</case-image>
           <h3><strong>Customization for Page Context</strong></h3>
           <p class="case-body">The slim header adapts based on page type:</p>
           <ul class="case-body">
@@ -177,7 +142,7 @@
 
           <p class="case-body">This flexibility means users always have relevant tools at hand without cluttering the interface with options they won't use in that context.</p>
 
-          <case-image src="/images/chronicle/high-fidelity-system-samples.png" alt="Screenshots of the header and pieces in different states, such as scrolled, unscrolled, and on different page types.">High-fidelity mockups of various header states, such as top/unscrolled, scrolled, and on different page types.</case-image>
+          <case-image src="/images/chronicle/header-states.webp" alt="Screenshots of the header and pieces in different states, such as scrolled, unscrolled, and on different page types." width="1632" height="728">High-fidelity mockups of various header states, such as top/unscrolled, scrolled, and on different page types.</case-image>
         </div>
       </div>
 
@@ -193,7 +158,7 @@
             <li>Minimal sticky header that appears on scroll-up only (disappears on scroll-down to maximize reading space)</li>
           </ul>
 
-          <case-image src="/images/chronicle/Mobile Header.png" alt="Screenshot of the MVP version of the new header on the homepage of Chronicle.com">The mobile header, showing navigation closed then open</case-image>
+          <case-image src="/images/chronicle/mobile-header.webp" alt="Screenshot of the MVP version of the new header on the homepage of Chronicle.com" width="1752" height="932">The mobile header, showing navigation closed then open</case-image>
 
           <p class="case-body">This approach respected the mobile reading experience while ensuring users could still access core functionality when needed. Testing showed that mobile users preferred this lightweight approach and were able to find navigation options when they needed them without feeling overwhelmed by options when they didn't.</p>
         </div>
@@ -204,7 +169,7 @@
         <div class="case-contents">
           <p class="case-body">The new header system launched as an MVP that established the flexible architecture for future iterations.</p>
 
-          <case-image src="/images/chronicle/chronicle.com-cover-img-1.png" alt="Screenshot of the MVP version of the new header on the homepage of Chronicle.com">The MVP of the new header, on the home page of Chronicle.com.</case-image>
+          <case-image src="/images/chronicle/header-mvp.webp" alt="Screenshot of the MVP version of the new header on the homepage of Chronicle.com" width="2000" height="1500">The MVP of the new header, on the home page of Chronicle.com.</case-image>
 
           <p class="case-body case-label"><strong>What we achieved:</strong></p>
           <ul class="case-body">
@@ -239,14 +204,12 @@
       <div class="case-section below-nav">
         <h2 class="section-title">More Work</h2>
         <div class="more-cards">
-          <related-work exclude="chronicle-header"></related-work>
+          <case-list exclude="chronicle-header"></case-list>
         </div>
       </div>
 
-    </div>  
+    </main>
 
     <site-footer></site-footer>
-
-    <script src="/scripts/scripts.js"></script>
   </body>
 </html>

@@ -1,57 +1,46 @@
-/* Password form shown before a private case study is unlocked */
+/* Password form shown before a private case study is unlocked.
+   Layout, the back link and the button come from casestudies.css and styles.css. */
 case-gate {
-    display: block;
     flex: 1;
-    margin: 60px;
-}
-
-.gate-back {
-    display: inline-block;
 }
 
 /* The arrow points left here, so it slides left instead of right */
-.gate-back .contents-link:hover .arrow {
+.gate-back .arrow {
+    color: inherit;
+}
+
+.gate-back:hover > .arrow {
     transform: translateX(-8px);
 }
 
-.gate-back .arrow {
-    display: inline-block;
-    color: var(--primaryTextColor);
-}
-
-.gate-form {
-    max-width: var(--contentMaxWidth);
-}
-
-.gate-form .case-title {
+case-gate .case-title {
     max-width: 100%;
-    margin-top: 0;
 }
 
 .gate-intro,
 .gate-message {
-    display: block;
-    margin: 20px 0;
+    margin: var(--spaceText) 0;
 }
 
 .gate-label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--spaceTight);
     font-size: var(--fontSizeXS);
     font-weight: 700;
 }
 
 .gate-row {
     display: flex;
-    gap: 20px;
+    gap: var(--spaceText);
     max-width: 520px;
 }
 
-.gate-input,
-.gate-button {
+.gate-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
     height: 44px;
     padding: 0 16px;
-    box-sizing: border-box;
     border: var(--border);
     border-radius: var(--borderRadius);
     font-family: var(--fontFamily);
@@ -60,47 +49,12 @@ case-gate {
     background: var(--bgColor);
 }
 
-.gate-input {
-    flex: 1;
-    min-width: 0;
-}
-
-/* Matches .back-to-top, the site's other button */
-.gate-button {
-    font-size: var(--fontSizeXS);
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.gate-button:hover {
-    color: var(--bgColor);
-    background: var(--primaryTextColor);
-}
-
-.gate-button:disabled {
+.button:disabled {
     opacity: 0.6;
     cursor: wait;
-}
-
-.gate-input:focus-visible,
-.gate-button:focus-visible {
-    outline: 2px solid var(--primaryTextColor);
-    outline-offset: 3px;
 }
 
 .gate-message {
     min-height: 1.65em;
     font-weight: 700;
-}
-
-.case-study-wrapper:focus {
-    outline: none;
-}
-
-@media screen and (max-width: 768px) {
-    case-gate {
-        margin: 0;
-        padding: 10px 20px;
-    }
 }

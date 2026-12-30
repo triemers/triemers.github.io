@@ -3,102 +3,43 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>triemers-ux</title>
-    <link rel="stylesheet" href="/styles/casestudies.css">
+    <title>Lost Canyon Imports | Tori Riemersma</title>
+    <meta name="description" content="A sustainable ecommerce site focused on endangered traditional crafts and the communities that make them.">
+    <meta property="og:title" content="Lost Canyon Imports | Tori Riemersma">
+    <meta property="og:description" content="A sustainable ecommerce site focused on endangered traditional crafts and the communities that make them.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tr-ux.com/pages/lostcanyonimports.html">
+    <meta property="og:image" content="https://www.tr-ux.com/images/link-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles/casestudies.css">
+    <script src="/components/site-nav.js"></script>
     <script src="/components/site-header.js"></script>
     <script src="/components/site-footer.js"></script>
-    <script src="/components/case-studies-data.js"></script>
-    <script src="/components/related-work.js"></script>
-    <script src="/components/case-image.js"></script>
+    <script src="/components/case-studies-data.js" defer></script>
+    <script src="/components/case-list.js" defer></script>
+    <script src="/components/case-nav.js" defer></script>
+    <script src="/components/case-image.js" defer></script>
+    <script src="/components/before-after.js" defer></script>
+    <script src="/scripts/scripts.js" defer></script>
   </head>
   <body>
     <site-header></site-header>
 
-<div class="case-study-wrapper">
+<main class="case-study-wrapper">
     <div class="lead-block">
 
-      <div class="contents-section">
-        <h2 class="section-title contents-title">Contents</h2>
-        <div class="contents-items-wrapper">
-          <a href="#mission" class="contents-item">
-                <div class="contents-link">
-                  <p>The Mission</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#challenge" class="contents-item">
-                <div class="contents-link">
-                  <p>The Challenge</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#discovery" class="contents-item">
-                <div class="contents-link">
-                  <p>Discovery</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#brand" class="contents-item">
-                <div class="contents-link">
-                  <p>Brand Development</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#techstrategy" class="contents-item">
-                <div class="contents-link">
-                  <p>Technical Strategy</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#skucomplexity" class="contents-item">
-                <div class="contents-link">
-                  <p>Solving the SKU Complexity Problem</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#purchaseflow" class="contents-item">
-                <div class="contents-link">
-                  <p>Optimizing the Purchase Flow</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-          <a href="#artisans" class="contents-item">
-                <div class="contents-link">
-                  <p>Showcasing the Artisans</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-            <a href="#physical" class="contents-item">
-                <div class="contents-link">
-                  <p>Beyond Digital</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-            <a href="#impact" class="contents-item">
-                <div class="contents-link">
-                  <p>The Impact</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-            <a href="#takeaways" class="contents-item">
-                <div class="contents-link">
-                  <p>Takeaways</p>
-                  <div class="arrow">→</div>
-                </div>
-          </a>
-        </div>
-      </div>
+      <case-nav></case-nav>
 
         <div class="case-contents">
           <div class="lead-content">
             <h1 class="case-title">Lost Canyon Imports</h1>
-            <h3 class="case-subhead">A sustainable ecommerce site focused on endangered traditional crafts and the communities that make them.</h3>
+            <p class="case-subhead">A sustainable ecommerce site focused on endangered traditional crafts and the communities that make them.</p>
             
-          <video class="lead-img" autoplay controls muted preload="metadata">
-             <source src="/images/lostcanyon/LCI lead.mp4" type="video/mp4" alt="Video of adding a tamo hummingbird to cart from the LCI homepage">
-          </video>
+          <video class="lead-img" src="/images/lostcanyon/lost-canyon-lead.mp4" poster="/images/lostcanyon/lost-canyon-lead-poster.webp" width="1600" height="800" aria-label="Video of adding a tamo hummingbird to cart from the LCI homepage" data-autoplay controls muted playsinline preload="none"></video>
             <div class="case-roles">
               <p><b>My Role:</b> <br>Lead Designer & Developer (solo technology contributor)</p>
               <p><b>Timeline:</b><br> March 2021 – June 2022</p>
@@ -171,13 +112,13 @@
         <div class="case-contents">
           <h3>Visual Identity Strategy</h3>
           <p class="case-body">The brand needed to feel adventurous (honoring the "lost" cultural treasures we were bringing to light) while maintaining respect and authenticity. I set up a moodboard in Figjam that everybody in the team contributed snippets to.</p>
-            <case-image src="/images/lostcanyon/moodboard.png" alt="A moodboard dispplaying art and patterns from victorian era, books, and travel documents">The moodboard we created as a team in Figjam. We leaned towards older 1920s-30s, explorer vibes with more luxury</case-image>
+            <case-image src="/images/lostcanyon/moodboard.webp" alt="A moodboard dispplaying art and patterns from victorian era, books, and travel documents" width="1387" height="708">The moodboard we created as a team in Figjam. We leaned towards older 1920s-30s, explorer vibes with more luxury</case-image>
           <p class="case-body"><b>Inspiration direction:</b>1920s-30s expedition aesthetic meets Latin American cultural richness; think vintage explorer journals mixed with vibrant craft traditions, not Indiana Jones colonialism.</p>
       
           <h3>Color Palette from Craft</h3>
           <p class="case-body">Rather than choosing colors arbitrarily, I pulled the core palette directly from a handwoven runner sample we'd received from one of our artisan partners. This approach grounded the brand in the actual crafts we were selling and created immediate visual connection between brand and the products.</p>
 
-          <case-image src="/images/lostcanyon/rug-colors.png" alt="A picture of a woven rug from Colombia, and the colors that we had pulled directly for use in our branding.">The woven rug we used for inspiration, and the colors we pulled out.</case-image>
+          <case-image src="/images/lostcanyon/rug-colors.webp" alt="A picture of a woven rug from Colombia, and the colors that we had pulled directly for use in our branding." width="1054" height="548">The woven rug we used for inspiration, and the colors we pulled out.</case-image>
 
           <p class="case-body">I then added bright accent colors inspired by Latin American flags to bring energy and avoid a muted, overly "serious" feel.</p>
 
@@ -224,7 +165,7 @@
           <h3>The Artist's Choice</h3>
           <p class="case-body">In instances where we had a product type that were all unique variants, such as tamo sugar bowls<!--link-->, it would be impractival to have users sort through a list and images of tens (or even hundreds) of variants. For these cases, I created the "Artist's Choice" - the SKU and variant would show users samples of the toucan sculpture and explain that users would get a random, unique piece. This turned decision paralysis into a feature, positioning the mystery as part of the adventure and authenticity of the brand. </p>
       
-          <case-image src="/images/lostcanyon/artisanchoice.png" alt="A screenshot showing the shadowed product image of a sugar bowl with the artisan choice option selected">Screenshot of the product page with "Artist's Choice" selected.</case-image>
+          <case-image src="/images/lostcanyon/artists-choice.webp" alt="A screenshot showing the shadowed product image of a sugar bowl with the artisan choice option selected" width="1234" height="756">Screenshot of the product page with "Artist's Choice" selected.</case-image>
         </div>
       </div>
 
@@ -255,7 +196,7 @@
           <p class="case-body">Since Lost Canyon did significant business at museums, galleries, and craft markets, I expanded my UX thinking to physical spaces.</p>
           <p class="case-body">I created a series of user flow sketches for market booths that mapped customer movement patterns through layouts; identified eye-catching sightlines for hero products; and designed product groupings and pathways that made logical sense and encouraged discovery.</p>
           
-          <case-image src="/images/lostcanyon/market-setup.jpg" alt="Paper sketches of potential market merchandising setups, considering the flow of customers and visibility of different products">Sketches of potential market setups, considering the flow of customers and what products should be highly visible to catch attention.</case-image>
+          <case-image src="/images/lostcanyon/market-setup.webp" alt="Paper sketches of potential market merchandising setups, considering the flow of customers and visibility of different products" width="1600" height="1704">Sketches of potential market setups, considering the flow of customers and what products should be highly visible to catch attention.</case-image>
 
 
           <p class="case-body"><b> Testing & Iteration:</b> Over multiple markets and a standing gallery installation, I observed customer behavior and refined the layouts. This iterative approach led to 30-60% higher sales at recurring events year-over-year.</p>
@@ -268,7 +209,7 @@
             <li>Handouts directing customers to online content, such as the social media channels, site, and videos</li>
           </ul>
 
-          <case-image src="/images/lostcanyon/care-card.png" alt="The back and front of a care card meant to be given out at live events with the purchase of mopa mopa art, with a QR code to the how it's made video.">The care card we hand out to purchasers of mopa-mopa art. The QR leads to a how it's made/mini-documentary video on the craft.</case-image>
+          <case-image src="/images/lostcanyon/care-card.webp" alt="The back and front of a care card meant to be given out at live events with the purchase of mopa mopa art, with a QR code to the how it's made video." width="1600" height="1236">The care card we hand out to purchasers of mopa-mopa art. The QR leads to a how it's made/mini-documentary video on the craft.</case-image>
 
           <p class="case-body">These materials ensured every customer—whether online or in-person—left with context and connection to the artisans, increasing repeat purchases and word-of-mouth marketing.</p>
       </div>
@@ -298,7 +239,7 @@
       </div>
       </div>
 
-      <div class="case-section" id="skucomplexity">
+      <div class="case-section" id="takeaways">
         <h2 class="section-title">What I Learned</h2>
         <div class="case-contents">
           <p class="case-body"><b>Mission-driven design is more compelling than purely price-driven strategies.</b>By keeping the artisan stories and social impact at the center of every design decision, we created emotional connections that drove both sales and advocacy.</p>
@@ -312,16 +253,14 @@
   <div class="case-section below-nav">
     <h2 class="section-title">More Work</h2>
     <div class="more-cards">
-      <related-work exclude="lost-canyon"></related-work>
+      <case-list exclude="lost-canyon"></case-list>
     </div>
   </div>
 
 
 
-    </div>  
+    </main>
 
     <site-footer></site-footer>
-
-    <script src="/scripts/scripts.js"></script>
   </body>
 </html>

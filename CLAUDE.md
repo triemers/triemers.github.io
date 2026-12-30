@@ -20,6 +20,7 @@ components/                # One custom element per file, no build step
   case-nav.js              # <case-nav>: Contents list, built from .case-section[id] titles
   case-image.js            # <case-image>: captioned image + lightbox
   before-after.js          # <before-after>: comparison slider
+  lead-video.js            # <lead-video>: one pause/play button on lead videos
   case-gate.js             # <case-gate>: password form and decryption
   site-nav.js, site-header.js, site-footer.js
 styles/
@@ -34,13 +35,16 @@ favicon.svg/.ico, apple-touch-icon.png, images/link-preview.png
 
 - All tokens live in `:root` in `styles/styles.css`, with comments. Use them instead of raw colors, font sizes or spacing.
 - Spacing goes from `--spaceTight` (8px) to `--spaceSection` (60px): small gaps join related items, large gaps start a new topic.
-- Shared classes: `.grid-row` / `.grid-main` (4-column page row), `.side-label`, `.arrow`, `.button`.
+- Shared classes: `.grid-row` / `.grid-main` (4-column page row), `.divider`, `.arrow` (inside `.arrow-end` so it never wraps alone), `.button`.
+- Headings are bold and sentence case everywhere: 60px page titles, 32px `h2`, 24px `h3` and More Work titles. Two exceptions on the home page: card titles are 32px regular, and the role line is lowercase italic.
+- Dividers are 1px and as wide as the content: under the header, between sections, above the footer. The home intro and cards have none between them.
+- Links inside text are underlined.
 - In case studies, `.case-contents` children have no margins of their own. The FLOW rules in `casestudies.css` set every gap, so never add `<br>` for spacing. A bold label above a list gets `class="case-body case-label"`.
 
 ## Images and video
 
 - Use WebP at up to 1600px wide (2000px if it needs to be read in the lightbox); cards are 960x720. Always set `width` and `height` to the real file size.
-- Videos: H.264 mp4, no audio, `+faststart`, 960px wide for cards and 1600px for leads. Use `data-autoplay preload="none"` and a poster made from the first frame.
+- Videos: H.264 mp4, no audio, `+faststart`, 960px wide for cards and 1600px for leads. Use `data-autoplay preload="none"` and a poster made from the first frame. Wrap lead videos in `<lead-video>`.
 
 ## Password-protected case studies
 

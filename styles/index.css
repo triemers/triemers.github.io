@@ -1,16 +1,11 @@
-/* Home page layout. Shared pieces (.grid-row, .side-label, .arrow) are in styles.css. */
-
-/* The home page has no divider lines */
-.home-page .footer-container {
-    border-top: none;
-}
+/* Home page layout. Shared pieces (.grid-row, .divider, .arrow) are in styles.css. */
 
 /* ── Name ────────────────────────────────────────────────── */
 .name-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spaceMedia) var(--pageGutter) var(--spaceText);
+    padding: var(--spaceMedia) var(--pageGutter);
 }
 
 .home-title {
@@ -25,8 +20,12 @@
     padding-bottom: var(--spaceBlock);
 }
 
-.intro-section .side-label {
-    padding-left: var(--spaceText);
+.home-role {
+    font-size: var(--fontSizeL);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+    text-transform: lowercase;
 }
 
 .intro-section .grid-main {
@@ -35,18 +34,33 @@
 
 /* ── Work ────────────────────────────────────────────────── */
 .cases-section {
-    padding: calc(var(--spaceSection) + var(--spaceMedia)) var(--pageGutter) var(--spaceBlock);
+    padding: var(--spaceBlock) var(--pageGutter) var(--spaceSection);
 }
 
 .case-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--spaceBlock);
+    column-gap: var(--spaceBlock);
 }
 
+/* Each card shares the grid's image, title and description rows, so
+   descriptions line up even when one title wraps */
 .case-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     min-width: 0;
     color: inherit;
+}
+
+/* Regular weight, unlike other headings, so the images lead */
+.case-card h2 {
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.case-card > div {
+    display: contents;
 }
 
 .case-card:hover {
@@ -65,45 +79,43 @@
     opacity: 0.7;
 }
 
-.case-card .arrow {
-    margin-left: 10px;
-}
-
 .case-card .case-desc {
-    margin-top: var(--spaceText);
+    margin-top: var(--spaceLabel);
     line-height: 1.5;
     color: var(--secondaryTextColor);
 }
 
 /* ── Résumé ──────────────────────────────────────────────── */
 .resume-section {
-    padding-block: calc(var(--spaceSection) + var(--spaceMedia)) var(--spaceSection);
+    padding-block: var(--spaceSection);
 }
 
 .resume-item p {
-    margin-top: var(--spaceText);
-    line-height: 1.2;
+    margin-top: var(--spaceLabel);
+    line-height: 1.5;
     color: var(--secondaryTextColor);
 }
 
-.resume-link {
-    color: inherit;
-}
-
-.resume-link .arrow {
-    margin-left: 10px;
+.resume-item .resume-link {
+    margin-top: var(--spaceText);
 }
 
 /* ── Smaller screens ─────────────────────────────────────── */
-@media screen and (max-width: 1240px) {
+@media screen and (min-width: 769px) and (max-width: 1240px) {
     .case-grid {
         grid-template-columns: repeat(2, 1fr);
-        row-gap: var(--spaceSection);
+    }
+
+    .case-card:nth-child(n + 3) {
+        margin-top: var(--spaceSection);
     }
 
     .resume-section {
-        grid-template-columns: 1fr;
-        row-gap: var(--spaceSection);
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .resume-section .grid-main {
+        grid-column: 2;
     }
 }
 
@@ -111,7 +123,7 @@
     .name-section {
         align-items: flex-start;
         padding-top: var(--spaceText);
-        padding-bottom: var(--spaceLabel);
+        padding-bottom: var(--spaceText);
     }
 
     .home-title {
@@ -123,12 +135,19 @@
         margin-top: -4px;
     }
 
-    .intro-section .side-label {
-        padding-left: 0;
+    .home-role {
         font-size: var(--fontSizeM);
     }
 
     .case-grid {
         grid-template-columns: 1fr;
+    }
+
+    .case-card + .case-card {
+        margin-top: var(--spaceSection);
+    }
+
+    .resume-section {
+        row-gap: var(--spaceBlock);
     }
 }

@@ -11,7 +11,7 @@ pages/
   about.html
   askchron.html, chronicle-header.html, chronicle-design-system.html,
   lostcanyonimports.html   # Case studies
-  chronicle-redesign.html  # Combined Chronicle case study: draft, not linked yet
+  chronicle-redesign.html  # Combined Chronicle case study. Links to the design system and header pages, which have no home card
   pay-ready.html           # Password-gated shell
   pay-ready.enc.json       # Encrypted content, generated: don't edit
 components/                # One custom element per file, no build step

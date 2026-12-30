@@ -11,12 +11,12 @@ const caseStudies = [
     desc: 'AI-powered research assistant trained on more than 130,000 Chronicle news articles and opinion pieces',
   },
   {
-    id: 'chronicle-header',
-    title: 'Header Redesign',
-    href: '/pages/chronicle-header.html',
+    id: 'chronicle-redesign',
+    title: 'Redesigning Chronicle.com',
+    href: '/pages/chronicle-redesign.html',
     image: '/images/chronicle/header-card.webp',
     video: '/images/chronicle/header-card.mp4',
-    desc: "A context-aware header system designed through stakeholder workshops that serves users' goals on different page types",
+    desc: 'A design system that survived a mid-project rebrand, and the adaptive header we built with it',
   },
   {
     id: 'lost-canyon',
@@ -27,10 +27,11 @@ const caseStudies = [
     desc: 'A sustainable ecommerce site focused on endangered traditional crafts and the communities that make them',
   },
   {
-    id: 'chronicle-design-system',
-    title: 'Design System',
-    href: '/pages/chronicle-design-system.html',
-    image: '/images/design-system-card.webp',
-    desc: 'A year-long CMS redesign that eliminated technical debt and established a scalable design system',
+    id: 'pay-ready',
+    title: 'Pay Ready',
+    href: '/pages/pay-ready.html',
+    image: '/images/pay-ready-card.webp',
+    // Shown publicly, so keep confidential details out of it
+    desc: 'B2B financial software for property management (password required)',
   },
 ];
